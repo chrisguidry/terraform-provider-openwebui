@@ -37,11 +37,10 @@ marked optional and noted in their schema descriptions.
 
 `openwebui_rag_config`, `openwebui_rag_embedding_config`,
 `openwebui_images_config`, and `openwebui_audio_config` track the `retrieval.py`,
-`images.py`, and `audio.py` routers. Those three routers changed by 1,742 added
-and 1,241 removed lines between v0.9.6 and v0.11.0, and `images.py` moved its
-whole configuration surface from application state to the per-key config table.
-Read the diff of these three routers at every Open WebUI release, and expect
-these four resources to need work.
+`images.py`, and `audio.py` routers. Review changes to these routers at each
+Open WebUI release and expect to update the corresponding resources. For
+example, between v0.9.6 and v0.11.0, `images.py` moved all its configuration
+from application state to the per-key config table.
 
 ## Provider Configuration
 
@@ -142,10 +141,10 @@ runnable configurations under [`examples/`](examples).
 
 ## API Coverage
 
-Open WebUI v0.11.0 has 31 routers. The table names each one, what the provider
-does with it, and why, so "covers the API" is a claim you can check.
+The table lists every router in Open WebUI v0.11.0 and gives the
+corresponding provider resources or the reasons for excluding it.
 
-Four reasons carry the exclusions:
+Each exclusion has a code.
 
 - **(a)** No read route an admin token can reach, so state can never converge.
 - **(b)** Runtime data rather than configuration.
